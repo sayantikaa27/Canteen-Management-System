@@ -1,0 +1,44 @@
+
+{% extends 'transactions/base.html' %}
+
+{% block title %}Dashboard | Canteen Manager{% endblock %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+<p>Welcome to your Canteen Daily Transaction Management System.</p>
+
+<div class="cards">
+
+    <div class="stat">
+        <h3>Total Income</h3>
+        <h2 class="income">₹{{ total_income }}</h2>
+    </div>
+
+    <div class="stat">
+        <h3>Total Expenses</h3>
+        <h2 class="expense">₹{{ total_expense }}</h2>
+    </div>
+
+    <div class="stat">
+        <h3>Net Profit</h3>
+        <h2 class="profit">₹{{ profit }}</h2>
+    </div>
+
+</div>
+
+<div class="card">
+    <h2>Quick Actions</h2>
+    <p>Manage your daily canteen transactions easily.</p>
+
+    <a href="{% url 'add_transaction' %}" class="btn">
+        + Add Transaction
+    </a>
+
+    <a href="{% url 'transaction_list' %}" class="btn btn-secondary">
+        View Transactions
+    </a>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,94 @@
+
+{% extends 'transactions/base.html' %}
+
+{% block title %}Transactions | Canteen Manager{% endblock %}
+
+{% block content %}
+
+<h1>Transaction Records</h1>
+<p>View and manage all your canteen transactions.</p>
+
+<div class="card">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:20px;">
+
+        <h2>All Transactions</h2>
+
+        <a href="{% url 'add_transaction' %}" class="btn">
+            + Add Transaction
+        </a>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for t in transactions %}
+
+                <tr>
+                    <td>{{ t.date }}</td>
+                    <td>{{ t.item_name }}</td>
+                    <td>{{ t.category }}</td>
+
+                    <td>
+                        {% if t.transaction_type == 'Income' %}
+                            <span class="income">Income</span>
+                        {% else %}
+                            <span class="expense">Expense</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ t.quantity }}</td>
+                    <td>₹{{ t.amount }}</td>
+                    <td>{{ t.payment_method }}</td>
+
+                    <td>
+                        <div class="actions">
+
+                            <a href="{% url 'edit_transaction' t.id %}" class="btn">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_transaction' t.id %}" class="btn btn-danger">
+                                Delete
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" style="text-align:center; padding:25px;">
+                        No transactions available. Add your first transaction!
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
